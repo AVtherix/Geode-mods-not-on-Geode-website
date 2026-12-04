@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geode Mods not on Geode — Download</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b3b7a 0%, #0b1630 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(15, 28, 60, 0.92);
+      border: 3px solid #3c6ed6;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+    .logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      border: 2px solid #598bf2;
+      object-fit: cover;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; color: #ffd447; }
+    .dev { color: #9db8f0; font-size: 0.95rem; margin-bottom: 16px; }
+    p.desc { color: #dce7ff; line-height: 1.5; font-size: 0.95rem; margin-bottom: 18px; }
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.85rem;
+      color: #9db8f0;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #4c77d4;
+      background: #102147;
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: scale(1.02); }
+    .btn-download {
+      background: linear-gradient(180deg, #5ce63c 0%, #32a818 100%);
+      color: #0b2404;
+      border: 2px solid #8cff6e;
+    }
+    .btn-disabled {
+      background: #3a4766;
+      color: #a8b7d9;
+      border: 2px solid #576891;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .btn-github {
+      background: #233c75;
+      color: #ffffff;
+      border: 2px solid #4c77d4;
+      font-size: 0.95rem;
+    }
+    .steps {
+      text-align: left;
+      background: rgba(8, 16, 36, 0.7);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: #c8d8fa;
+    }
+    .steps ol { margin: 6px 0 0; padding-left: 20px; }
+    .steps li { margin-bottom: 4px; }
+    .note { margin-top: 14px; font-size: 0.78rem; color: #8da6d9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./logo.png" alt="Mod Logo" class="logo" onerror="this.style.display='none'" />
+    <h1>Geode Mods not on Geode</h1>
+    <div class="dev">by AVtherix • GD 2.2091 • Geode v6.1.0</div>
+
+    <p class="desc">
+      Search and discover unindexed, experimental, and vibe-coded Geode mods hosted on GitHub directly inside Geometry Dash.
+    </p>
+
+    <label for="platformSelect">Select Your Platform:</label>
+    <select id="platformSelect">
+      <option value="windows.geode">Windows (PC)</option>
+      <option value="android64.geode">Android (64-bit)</option>
+      <option value="android32.geode">Android (32-bit)</option>
+      <option value="coming_soon_ios">iOS — Coming Soon</option>
+      <option value="coming_soon_mac">macOS — Coming Soon</option>
+    </select>
+
+    <a id="downloadBtn" class="btn btn-download" href="./android64.geode" download="android64.geode">
+      Download android64.geode
+    </a>
+    <a id="sourceBtn" class="btn btn-github" href="#">
+      View Source Code on GitHub
+    </a>
+
+    <div class="steps">
+      <strong>How to Install:</strong>
+      <ol>
+        <li>Select your platform above and tap <b>Download</b>.</li>
+        <li>Open Geometry Dash → tap the <b>Geode</b> button.</li>
+        <li>Tap <b>Installed</b> → <b>Install from File</b> and pick the <b>.geode</b> file.</li>
+        <li>Restart Geometry Dash and tap the green <b>GitHub</b> button!</li>
+      </ol>
+    </div>
+
+    <div class="note">
+      Disclaimer: This mod only indexes public GitHub repositories. Always check third-party mod repos before installing.
+    </div>
+  </div>
+
+  <script>
+    const select = document.getElementById("platformSelect");
+    const btn = document.getElementById("downloadBtn");
+    const sourceBtn = document.getElementById("sourceBtn");
+    sourceBtn.href = "https://" + "github." + "com/AVtherix/Geode-Mods-Not-On-Geode";
+
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("win")) select.value = "windows.geode";
+    else if (ua.includes("android")) select.value = "android64.geode";
+    else if (ua.includes("iphone") || ua.includes("ipad")) select.value = "coming_soon_ios";
+    else if (ua.includes("mac")) select.value = "coming_soon_mac";
+
+    function updateDownload() {
+      const val = select.value;
+      if (val.startsWith("coming_soon")) {
+        btn.href = "#";
+        btn.removeAttribute("download");
+        btn.className = "btn btn-disabled";
+        btn.textContent = "Coming Soon";
+      } else {
+        btn.href = "./" + val;
+        btn.setAttribute("download", val);
+        btn.className = "btn btn-download";
+        btn.textContent = "Download " + val;
+      }
+    }
+
+    select.addEventListener("change", updateDownload);
+    updateDownload();
+  </script>
+</body>
+</html>
